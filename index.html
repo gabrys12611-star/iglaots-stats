@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IglaOTS Stats</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b0e14;
+ color:#eee;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:28px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#101620,#30251a);
+ border-bottom:2px solid #b99850;
+}
+h1{
+ color:#d4af37;
+ letter-spacing:3px;
+ margin:0;
+}
+header p{
+ color:#a5a5a5;
+ font-size:12px;
+ letter-spacing:2px;
+}
+nav{
+ display:flex;
+ overflow-x:auto;
+ background:#151922;
+ border-bottom:1px solid #66532f;
+}
+nav button{
+ background:none;
+ border:0;
+ color:#d4af37;
+ padding:17px;
+ white-space:nowrap;
+ cursor:pointer;
+}
+nav button:hover{
+ background:#30291c;
+}
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:16px;
+}
+h2,h3{color:#d4af37}
+.hero{
+ padding:25px;
+ border:1px solid #66532f;
+ border-radius:12px;
+ background:linear-gradient(120deg,#171e29,#35291b);
+ margin-bottom:20px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:#151b25;
+ border:1px solid #66532f;
+ border-radius:10px;
+ padding:18px;
+}
+.value{
+ font-size:30px;
+ color:#d4af37;
+ margin:12px 0;
+}
+small{color:#9ba1ab}
+.panel{
+ margin-top:20px;
+ background:#151b25;
+ border:1px solid #66532f;
+ border-radius:10px;
+ padding:18px;
+}
+a{color:#d4af37}
+.link{
+ display:block;
+ padding:14px;
+ margin-top:12px;
+ background:#30291c;
+ border:1px solid #66532f;
+ border-radius:6px;
+ text-decoration:none;
+ text-align:center;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#777;
+ font-size:12px;
+}
+@media(min-width:800px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚔ IGLAOTS STATS</h1>
+<p>SEASON • STATISTICS PORTAL</p>
+</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('exp')">EXP Tracker</button>
+<button onclick="show('ranking')">Rankingi</button>
+<button onclick="show('market')">Market</button>
+<button onclick="show('coins')">Tibia Coins</button>
+<button onclick="show('guild')">Gildie</button>
+<button onclick="show('boss')">Bossy</button>
+<button onclick="show('death')">Death Tracker</button>
+</nav>
+
+<main id="content"></main>
+
+<footer>
+IGLAOTS STATS © 2026<br>
+Niezależny portal statystyczny
+</footer>
+
+<script>
+const content=document.getElementById('content');
+
+const source='https://season.iglaots.net/';
+
+function show(page){
+
+if(page==='dashboard'){
+content.innerHTML=`
+<div class="hero">
+<h2>Season Dashboard</h2>
+<p>Centrum statystyk serwera IglaOTS.</p>
+<small>Trwa podłączanie źródeł danych.</small>
+</div>
+
+<div class="stats">
+<div class="card">
+👥 Gracze online
+<div class="value">—</div>
+<small>Oczekuje na dane</small>
+</div>
+
+<div class="card">
+📈 EXP dzisiaj
+<div class="value">—</div>
+<small>Oczekuje na dane</small>
+</div>
+
+<div class="card">
+🪙 Tibia Coins
+<div class="value">—</div>
+<small>Oczekuje na dane</small>
+</div>
+
+<div class="card">
+🛡️ Gildie
+<div class="value">—</div>
+<small>Oczekuje na dane</small>
+</div>
+</div>
+
+<div class="panel">
+<h3>🏆 Top Power Gamers</h3>
+<p>Ranking dostępny na stronie serwera.</p>
+<a class="link"
+href="${source}?view=powergamers"
+target="_blank" rel="noopener">
+Zobacz Power Gamers
+</a>
+</div>
+
+<div class="panel">
+<h3>📊 Highscores</h3>
+<a class="link"
+href="${source}?view=highscores&skill=level&vocation=-1&page=0"
+target="_blank" rel="noopener">
+Zobacz ranking graczy
+</a>
+</div>`;
+return;
+}
+
+const names={
+exp:'EXP Tracker',
+ranking:'Rankingi graczy',
+market:'Market Tracker',
+coins:'Tibia Coins Tracker',
+guild:'Guild Tracker',
+boss:'Boss Tracker',
+death:'Death Tracker'
+};
+
+const urls={
+exp:source+'?view=powergamers',
+ranking:source+'?view=highscores&skill=level&vocation=-1&page=0'
+};
+
+content.innerHTML=`
+<div class="panel">
+<h2>${names[page]}</h2>
+<p>Moduł w przygotowaniu.</p>
+<small>Oczekuje na integrację danych IglaOTS.</small>
+${urls[page] ? `<a class="link" href="${urls[page]}" target="_blank" rel="noopener">Otwórz źródło danych</a>`:''}
+</div>`;
+}
+
+show('dashboard');
+</script>
+
+</body>
+</html>
