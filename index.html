@@ -1,10 +1,9 @@
 
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IglaOTS Stats 2.0</title>
 <style>
 :root{
@@ -23,53 +22,57 @@ body{
 header{
  padding:55px 15px;
  text-align:center;
- background:radial-gradient(ellipse at top,#514020,#141820 60%,#090c12);
- border-bottom:2px solid var(--gold);
+ background:radial-gradient(ellipse at top,#45391d,#10151e 75%);
+ border-bottom:3px solid var(--gold);
 }
 h1{
  color:var(--gold);
  font-family:Georgia,serif;
- letter-spacing:4px;
- font-size:32px;
- text-shadow:0 0 25px #b58b4455;
+ letter-spacing:3px;
+ font-size:clamp(24px,6vw,42px);
 }
-h2,h3{color:var(--gold)}
 header p{
- color:#b9b9b9;
+ color:#aaa;
  letter-spacing:3px;
  font-size:12px;
 }
 nav{
  display:flex;
  overflow-x:auto;
- background:#111620;
- border-bottom:1px solid #554525;
+ background:#111720;
  position:sticky;
  top:0;
  z-index:10;
+ border-bottom:1px solid #554622;
 }
 nav button{
  background:none;
  border:0;
  color:var(--gold);
- padding:17px;
+ padding:18px;
  white-space:nowrap;
  cursor:pointer;
+ font-size:14px;
 }
-nav button:hover{background:#29251d}
+nav button.active{
+ background:#30291b;
+}
 main{
  max-width:1200px;
  margin:auto;
- padding:16px;
+ padding:15px;
 }
+section{display:none}
+section.active{display:block}
 .panel,.stat{
- background:linear-gradient(145deg,#19212d,#111620);
- border:1px solid #66532d;
- border-radius:12px;
+ background:linear-gradient(135deg,#191e29,#111720);
+ border:1px solid #65542d;
+ border-radius:14px;
  padding:20px;
- margin-bottom:16px;
+ margin-bottom:15px;
 }
-.grid{
+h2,h3{color:var(--gold)}
+.stats{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:12px;
@@ -77,53 +80,45 @@ main{
 .stat strong{
  display:block;
  color:var(--gold);
- font-size:30px;
- margin:14px 0;
+ font-size:28px;
+ margin:18px 0;
 }
 small,.muted{color:var(--muted)}
-input,select,textarea{
+a{color:var(--gold)}
+.link{
+ display:block;
+ padding:14px;
+ margin-top:12px;
+ border:1px solid #65542d;
+ border-radius:8px;
+ text-decoration:none;
+}
+input{
  width:100%;
- padding:13px;
- background:#0b1018;
+ padding:14px;
+ background:#090c12;
+ border:1px solid #65542d;
  color:white;
- border:1px solid #66532d;
- border-radius:7px;
- margin:7px 0;
+ border-radius:8px;
+ margin:10px 0;
 }
 .action{
  background:var(--gold);
  color:#111;
  border:0;
- border-radius:7px;
- padding:13px;
+ border-radius:8px;
+ padding:13px 20px;
  font-weight:bold;
  cursor:pointer;
 }
-table{
- width:100%;
- border-collapse:collapse;
- font-size:13px;
-}
-th,td{
- text-align:left;
- padding:12px 8px;
- border-bottom:1px solid #303744;
-}
-th{color:var(--gold)}
-.scroll{overflow-x:auto}
-.page{display:none}
-.page.active{display:block}
-a{color:var(--gold)}
 footer{
  text-align:center;
- color:var(--muted);
- padding:25px;
+ padding:30px 15px;
+ color:#929bab;
  font-size:12px;
 }
-canvas{width:100%;height:220px}
 @media(min-width:800px){
- .grid{grid-template-columns:repeat(4,1fr)}
- h1{font-size:48px}
+ .stats{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
@@ -136,308 +131,130 @@ canvas{width:100%;height:220px}
 </header>
 
 <nav>
-<button onclick="show('home')">Dashboard</button>
-<button onclick="show('exp')">EXP Tracker</button>
-<button onclick="show('ranking')">Rankingi</button>
-<button onclick="show('market')">Market</button>
-<button onclick="show('guild')">Gildie</button>
-<button onclick="show('death')">Deaths</button>
-<button onclick="show('boss')">Bossy</button>
-<button onclick="show('import')">Import</button>
+<button class="active" data-page="dashboard">Dashboard</button>
+<button data-page="exp">EXP Tracker</button>
+<button data-page="ranking">Rankingi</button>
+<button data-page="market">Market</button>
+<button data-page="coins">Tibia Coins</button>
+<button data-page="characters">Postacie</button>
+<button data-page="guilds">Gildie</button>
+<button data-page="bosses">Bossy</button>
+<button data-page="deaths">Zgony</button>
+<button data-page="discord">Discord</button>
 </nav>
 
 <main>
 
-<section id="home" class="page active">
+<section id="dashboard" class="active">
 <div class="panel">
 <h2>Season Dashboard</h2>
 <p>Centrum statystyk społeczności IglaOTS.</p>
-<small>Automatyczne pobieranie danych wstrzymane.</small>
+<p class="muted">Automatyczne pobieranie danych wstrzymane.</p>
 </div>
-<div class="grid">
-<div class="stat">👥 Gracze online<strong>—</strong><small>Brak danych</small></div>
-<div class="stat">📈 EXP dzisiaj<strong id="totalExp">—</strong><small>Dane z importu</small></div>
-<div class="stat">🪙 Tibia Coins<strong>—</strong><small>Brak danych</small></div>
-<div class="stat">🛡 Gildie<strong>—</strong><small>Brak danych</small></div>
+
+<div class="stats">
+<div class="stat">
+👥 Gracze online
+<strong>—</strong>
+<small>Brak danych</small>
 </div>
+<div class="stat">
+📈 EXP dzisiaj
+<strong>—</strong>
+<small>Brak danych</small>
+</div>
+<div class="stat">
+🪙 Tibia Coins
+<strong>—</strong>
+<small>Brak danych</small>
+</div>
+<div class="stat">
+🛡️ Gildie
+<strong>—</strong>
+<small>Brak danych</small>
+</div>
+</div>
+
 <div class="panel">
 <h2>🏆 Power Gamers</h2>
-<div id="topPlayers">Oczekuje na import danych.</div>
-</div>
-<div class="panel">
-<h2>Źródła statystyk</h2>
-<a href="https://season.iglaots.net/?view=powergamers" target="_blank" rel="noopener">Power Gamers</a>
-<br><br>
-<a href="https://season.iglaots.net/?view=highscores&skill=level&vocation=-1&page=0" target="_blank" rel="noopener">Highscores</a>
+<p class="muted">Oczekuje na integrację danych.</p>
+<a class="link" href="https://season.iglaots.net/?view=powergamers" target="_blank" rel="noopener">Otwórz aktualny ranking EXP</a>
 </div>
 </section>
 
-<section id="exp" class="page">
+<section id="exp">
 <div class="panel">
-<h2>📈 Experience Tracker</h2>
-<p class="muted">Porównanie EXP graczy z ostatniego importu.</p>
-<canvas id="chart"></canvas>
+<h2>📈 EXP Tracker</h2>
+<p>Statystyki zdobywanego doświadczenia.</p>
+<p class="muted">Historia EXP nie jest jeszcze dostępna.</p>
+<a class="link" href="https://season.iglaots.net/?view=powergamers" target="_blank" rel="noopener">Power Gamers</a>
 </div>
 </section>
 
-<section id="ranking" class="page">
+<section id="ranking">
 <div class="panel">
-<h2>🏆 Ranking graczy</h2>
-<input id="search" placeholder="Wyszukaj postać..." oninput="render()">
-<select id="voc" onchange="render()">
-<option value="">Wszystkie profesje</option>
-<option>Royal Paladin</option>
-<option>Elite Knight</option>
-<option>Master Sorcerer</option>
-<option>Elder Druid</option>
-<option>Exalted Monk</option>
-</select>
-<div class="scroll">
-<table>
-<thead>
-<tr><th>#</th><th>Postać</th><th>Level</th><th>EXP</th></tr>
-</thead>
-<tbody id="players"></tbody>
-</table>
-</div>
+<h2>🏆 Rankingi</h2>
+<a class="link" href="https://season.iglaots.net/?view=highscores&skill=level&vocation=-1&page=0" target="_blank" rel="noopener">Ranking poziomów</a>
+<a class="link" href="https://season.iglaots.net/?view=powergamers" target="_blank" rel="noopener">Ranking EXP</a>
 </div>
 </section>
 
-<section id="market" class="page">
+<section id="market">
 <div class="panel">
-<h2>🪙 Market Tracker</h2>
-<p>Historia cen Tibia Coins i przedmiotów.</p>
-<small>Moduł oczekuje na źródło danych.</small>
+<h2>💰 Market Tracker</h2>
+<p>Monitorowanie cen przedmiotów.</p>
+<p class="muted">Moduł oczekuje na źródło danych.</p>
 </div>
 </section>
 
-<section id="guild" class="page">
+<section id="coins">
 <div class="panel">
-<h2>🛡 Guild Tracker</h2>
-<p>Rankingi i statystyki gildii.</p>
-<small>Moduł oczekuje na źródło danych.</small>
+<h2>🪙 Tibia Coins Tracker</h2>
+<p>Aktualna cena: —</p>
+<p>Najniższa cena: —</p>
+<p>Najwyższa cena: —</p>
+<p class="muted">Brak historii cen.</p>
 </div>
 </section>
 
-<section id="death" class="page">
+<section id="characters">
 <div class="panel">
-<h2>💀 Death Tracker</h2>
-<small>Moduł oczekuje na źródło danych.</small>
+<h2>🔍 Wyszukiwarka postaci</h2>
+<p>Wyszukiwanie postaci bezpośrednio na stronie serwera.</p>
+<a class="link" href="https://season.iglaots.net/" target="_blank" rel="noopener">Otwórz IglaOTS</a>
 </div>
 </section>
 
-<section id="boss" class="page">
+<section id="guilds">
+<div class="panel">
+<h2>🛡️ Guild Tracker</h2>
+<p class="muted">Statystyki gildii w przygotowaniu.</p>
+<a class="link" href="https://season.iglaots.net/" target="_blank" rel="noopener">Strona serwera</a>
+</div>
+</section>
+
+<section id="bosses">
 <div class="panel">
 <h2>🐉 Boss Tracker</h2>
-<small>Moduł oczekuje na źródło danych.</small>
+<p class="muted">Oczekuje na źródło danych o bossach.</p>
 </div>
 </section>
 
-<section id="import" class="page">
+<section id="deaths">
 <div class="panel">
-<h2>Import statystyk</h2>
-<p>Wprowadź po jednym graczu w każdym wierszu:</p>
-<small>Nazwa;Level;Profesja;EXP</small>
-<textarea id="raw" rows="8" placeholder="Nazwa;Level;Profesja;EXP"></textarea>
-<button class="action" onclick="importData()">Zapisz dane</button>
-<p id="status"></p>
-<small>Dane zapisywane lokalnie w Twojej przeglądarce.</small>
+<h2>💀 Death Tracker</h2>
+<p class="muted">Oczekuje na integrację historii zgonów.</p>
+</div>
+</section>
+
+<section id="discord">
+<div class="panel">
+<h2>💬 Discord</h2>
+<p class="muted">Integracja Discord w przygotowaniu.</p>
 </div>
 </section>
 
 </main>
-
-<footer>
-IglaOTS Stats 2.0<br>
-Niezależny portal społecznościowy.
-</footer>
-
-<script>
-let data=[];
-try{
- data=JSON.parse(localStorage.getItem('iglaPlayers')||'[]');
- if(!Array.isArray(data)) data=[];
-}catch(e){data=[]}
-
-function show(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- if(id==='exp')draw();
-}
-
-function importData(){
- const lines=document.getElementById('raw').value.trim().split('\n');
- const next=[];
- for(const line of lines){
-  const [name,level,vocation,exp]=line.split(';').map(s=>s.trim());
-  if(!name||!level||!vocation||!exp||
-   !Number.isSafeInteger(Number(level))||
-   !Number.isSafeInteger(Number(exp))||
-   Number(level)<1||Number(exp)<0){
-   document.getElementById('status').textContent='Nieprawidłowy format danych.';
-   return;
-  }
-  next.push({name,level:Number(level),vocation,exp:Number(exp)});
- }
- data=next;
- try{
-  localStorage.setItem('iglaPlayers',JSON.stringify(data));
- }catch(e){
-  document.getElementById('status').textContent='Nie udało się zapisać danych lokalnie.';
-  render();
-  return;
- }
- document.getElementById('status').textContent='Zapisano '+data.length+' graczy.';
- render();
-}
-
-function sorted(){
- return [...data].sort((a,b)=>b.exp-a.exp);
-}
-
-function render(){
- const q=document.getElementById('search').value.toLowerCase();
- const v=document.getElementById('voc').value;
- const body=document.getElementById('players');
- body.replaceChildren();
- sorted().forEach((p,i)=>{
-  if(!p.name.toLowerCase().includes(q)||(v&&p.vocation!==v))return;
-  const row=body.insertRow();
-  [i+1,p.name,p.level,p.exp.toLocaleString('pl-PL')].forEach(value=>{
-   row.insertCell().textContent=value;
-  });
- });
- if(!body.rows.length){
-  const cell=body.insertRow().insertCell();
-  cell.colSpan=4;
-  cell.textContent='Brak wyników';
- }
- document.getElementById('totalExp').textContent=data.length?
- data.reduce((s,p)=>s+p.exp,0).toLocaleString('pl-PL'):'—';
- document.getElementById('topPlayers').textContent=sorted().slice(0,3).map((p,i)=>
- (i+1)+'. '+p.name+' — '+p.exp.toLocaleString('pl-PL')+' EXP'
- ).join(' | ')||'Oczekuje na import danych.';
-}
-
-function draw(){
- const c=document.getElementById('chart');
- c.width=Math.max(c.clientWidth,280);
- c.height=220;
- const ctx=c.getContext('2d');
- const top=sorted().slice(0,5);
- ctx.fillStyle='#929bab';
- ctx.font='12px Arial';
- if(!top.length){
-  ctx.fillText('Brak danych do wykresu',15,30);
-  return;
- }
- const max=Math.max(1,...top.map(p=>p.exp));
- top.forEach((p,i)=>{
-  const y=10+i*42;
-  ctx.fillStyle='#eee';
-  ctx.fillText(p.name+' — '+p.exp.toLocaleString('pl-PL'),8,y+12);
-  ctx.fillStyle='#d4af37';
-  ctx.fillRect(8,y+18,(c.width-16)*p.exp/max,12);
- });
-}
-window.addEventListener('resize',()=>{
- if(document.getElementById('exp').classList.contains('active'))draw();
-});
-render();
-</script>
-</body>
-</html>
-
-}
-nav button{
- background:none;
- border:0;
- color:#d4af37;
- padding:17px;
- white-space:nowrap;
- cursor:pointer;
-}
-nav button:hover{
- background:#30291c;
-}
-main{
- max-width:1200px;
- margin:auto;
- padding:16px;
-}
-h2,h3{color:#d4af37}
-.hero{
- padding:25px;
- border:1px solid #66532f;
- border-radius:12px;
- background:linear-gradient(120deg,#171e29,#35291b);
- margin-bottom:20px;
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.card{
- background:#151b25;
- border:1px solid #66532f;
- border-radius:10px;
- padding:18px;
-}
-.value{
- font-size:30px;
- color:#d4af37;
- margin:12px 0;
-}
-small{color:#9ba1ab}
-.panel{
- margin-top:20px;
- background:#151b25;
- border:1px solid #66532f;
- border-radius:10px;
- padding:18px;
-}
-a{color:#d4af37}
-.link{
- display:block;
- padding:14px;
- margin-top:12px;
- background:#30291c;
- border:1px solid #66532f;
- border-radius:6px;
- text-decoration:none;
- text-align:center;
-}
-footer{
- text-align:center;
- padding:25px;
- color:#777;
- font-size:12px;
-}
-@media(min-width:800px){
- .stats{grid-template-columns:repeat(4,1fr)}
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>⚔ IGLAOTS STATS</h1>
-<p>SEASON • STATISTICS PORTAL</p>
-</header>
-
-<nav>
-<button onclick="show('dashboard')">Dashboard</button>
-<button onclick="show('exp')">EXP Tracker</button>
-<button onclick="show('ranking')">Rankingi</button>
-<button onclick="show('market')">Market</button>
-<button onclick="show('coins')">Tibia Coins</button>
-<button onclick="show('guild')">Gildie</button>
-<button onclick="show('boss')">Bossy</button>
-<button onclick="show('death')">Death Tracker</button>
-</nav>
-
-<main id="content"></main>
 
 <footer>
 IGLAOTS STATS © 2026<br>
@@ -445,92 +262,22 @@ Niezależny portal statystyczny
 </footer>
 
 <script>
-const content=document.getElementById('content');
+const buttons=document.querySelectorAll('nav button');
+const sections=document.querySelectorAll('main section');
 
-const source='https://season.iglaots.net/';
-
-function show(page){
-
-if(page==='dashboard'){
-content.innerHTML=`
-<div class="hero">
-<h2>Season Dashboard</h2>
-<p>Centrum statystyk serwera IglaOTS.</p>
-<small>Trwa podłączanie źródeł danych.</small>
-</div>
-
-<div class="stats">
-<div class="card">
-👥 Gracze online
-<div class="value">—</div>
-<small>Oczekuje na dane</small>
-</div>
-
-<div class="card">
-📈 EXP dzisiaj
-<div class="value">—</div>
-<small>Oczekuje na dane</small>
-</div>
-
-<div class="card">
-🪙 Tibia Coins
-<div class="value">—</div>
-<small>Oczekuje na dane</small>
-</div>
-
-<div class="card">
-🛡️ Gildie
-<div class="value">—</div>
-<small>Oczekuje na dane</small>
-</div>
-</div>
-
-<div class="panel">
-<h3>🏆 Top Power Gamers</h3>
-<p>Ranking dostępny na stronie serwera.</p>
-<a class="link"
-href="${source}?view=powergamers"
-target="_blank" rel="noopener">
-Zobacz Power Gamers
-</a>
-</div>
-
-<div class="panel">
-<h3>📊 Highscores</h3>
-<a class="link"
-href="${source}?view=highscores&skill=level&vocation=-1&page=0"
-target="_blank" rel="noopener">
-Zobacz ranking graczy
-</a>
-</div>`;
-return;
-}
-
-const names={
-exp:'EXP Tracker',
-ranking:'Rankingi graczy',
-market:'Market Tracker',
-coins:'Tibia Coins Tracker',
-guild:'Guild Tracker',
-boss:'Boss Tracker',
-death:'Death Tracker'
-};
-
-const urls={
-exp:source+'?view=powergamers',
-ranking:source+'?view=highscores&skill=level&vocation=-1&page=0'
-};
-
-content.innerHTML=`
-<div class="panel">
-<h2>${names[page]}</h2>
-<p>Moduł w przygotowaniu.</p>
-<small>Oczekuje na integrację danych IglaOTS.</small>
-${urls[page] ? `<a class="link" href="${urls[page]}" target="_blank" rel="noopener">Otwórz źródło danych</a>`:''}
-</div>`;
-}
-
-show('dashboard');
+buttons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  sections.forEach(section=>{
+   section.classList.remove('active');
+  });
+  buttons.forEach(item=>{
+   item.classList.remove('active');
+  });
+  document.getElementById(button.dataset.page).classList.add('active');
+  button.classList.add('active');
+  window.scrollTo(0,0);
+ });
+});
 </script>
 
 </body>
