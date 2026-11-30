@@ -1,0 +1,22 @@
+{
+  "updated": null,
+  "source": "Dane testowe",
+  "online": 448,
+  "powergamers": [
+    {
+      "rank": 1,
+      "name": "TEST Player 1",
+      "exp": 10160000000
+    },
+    {
+      "rank": 2,
+      "name": "TEST Player 2",
+      "exp": 10110000000
+    },
+    {
+      "rank": 3,
+      "name": "TEST Player 3",
+      "exp": 8550000000
+    }
+  ]
+}
