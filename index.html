@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IglaOTS Stats 4.0</title>
+<title>IglaOTS Stats 5.0</title>
+
 <style>
 :root{
  --gold:#d4af37;
@@ -20,601 +20,406 @@ body{
  font-family:Arial,sans-serif;
 }
 header{
- padding:45px 15px;
+ padding:40px 15px;
  text-align:center;
  background:radial-gradient(ellipse at top,#453719,#10151e 75%);
  border-bottom:2px solid var(--gold);
 }
+h1,h2,h3{color:var(--gold)}
 h1{
- color:var(--gold);
- font-family:Georgia,serif;
+ font-size:clamp(28px,6vw,48px);
  letter-spacing:3px;
- font-size:clamp(24px,6vw,45px);
+ margin:10px 0;
 }
-h2,h3{color:var(--gold)}
-header p{
- color:var(--muted);
- letter-spacing:2px;
-}
+.subtitle{color:var(--muted)}
 nav{
  display:flex;
  overflow-x:auto;
  background:#111722;
  position:sticky;
  top:0;
- z-index:10;
+ z-index:100;
+ border-bottom:1px solid #554825;
 }
 nav button{
- background:none;
+ background:transparent;
  color:var(--gold);
  border:0;
- padding:18px;
+ padding:17px;
  white-space:nowrap;
  cursor:pointer;
 }
 nav button.active{
- background:#30291b;
- border-bottom:2px solid var(--gold);
+ background:#332b19;
+ border-bottom:3px solid var(--gold);
 }
 main{
  max-width:1200px;
  margin:auto;
  padding:15px;
 }
-section{display:none}
-section.active{display:block}
-.panel,.stat{
+.page{display:none}
+.page.active{display:block}
+.panel{
  background:var(--panel);
- border:1px solid #62532e;
+ border:1px solid #66552b;
  border-radius:14px;
- padding:20px;
- margin-bottom:15px;
+ padding:18px;
+ margin-bottom:18px;
+ min-width:0;
 }
-.stats{
+.grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:12px;
 }
-.stat strong{
- display:block;
- color:var(--gold);
+.stat{
  font-size:26px;
- margin:18px 0;
- overflow-wrap:anywhere;
+ color:var(--gold);
+ font-weight:bold;
+ margin:15px 0;
 }
-small,.muted{color:var(--muted)}
+.muted{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.6;
+}
+.widget-wrap{
+ width:100%;
+ overflow-x:auto;
+}
+.widget-wrap iframe{
+ max-width:100%;
+}
 input,select{
  width:100%;
- padding:14px;
- border:1px solid #62532e;
- border-radius:8px;
+ padding:13px;
  background:#090c12;
- color:white;
- margin-bottom:15px;
- font-size:16px;
+ color:#eee;
+ border:1px solid #66552b;
+ border-radius:8px;
+ margin:8px 0;
 }
-.table-wrap{overflow-x:auto}
-table{
- width:100%;
- border-collapse:collapse;
-}
-th,td{
- text-align:left;
- padding:12px 8px;
- border-bottom:1px solid #303642;
-}
-th{color:var(--gold)}
-td:last-child{white-space:nowrap}
-a{color:var(--gold)}
-.refresh{
- padding:12px 20px;
+.gold-button{
  background:var(--gold);
  color:#111;
  border:0;
+ padding:12px 18px;
  border-radius:8px;
  font-weight:bold;
  cursor:pointer;
 }
-.periods{
- display:flex;
- gap:8px;
- margin-bottom:20px;
+table{
+ width:100%;
+ border-collapse:collapse;
 }
-.periods button{
- flex:1;
- padding:12px;
- background:#090c12;
- color:var(--gold);
- border:1px solid #62532e;
- border-radius:8px;
- cursor:pointer;
+td,th{
+ padding:12px 5px;
+ border-bottom:1px solid #303846;
+ text-align:left;
 }
-.periods button.active{
- background:var(--gold);
- color:#111;
-}
-.notice{
- padding:12px;
- background:#30291b;
- border:1px solid #62532e;
- border-radius:8px;
- color:#e4c96e;
- margin-bottom:15px;
-}
+th{color:var(--gold)}
 canvas{
  width:100%;
- height:240px;
- display:block;
+ height:230px;
 }
 footer{
- padding:30px;
  text-align:center;
+ padding:35px 10px;
  color:var(--muted);
- font-size:12px;
+ font-size:13px;
 }
-@media(min-width:800px){
- .stats{grid-template-columns:repeat(4,1fr)}
+@media(max-width:480px){
+ .panel{padding:12px}
+ main{padding:10px}
+ .stat{font-size:21px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>⚔ IGLAOTS STATS</h1>
-<p>SEASON • COMMUNITY PORTAL</p>
-<small>PREMIUM EDITION 4.0</small>
+<div style="font-size:38px">⚔️</div>
+<h1>IGLAOTS STATS</h1>
+<p class="subtitle">SEASON STATISTICS • VERSION 5.0</p>
 </header>
 
 <nav>
-<button class="active" data-page="dashboard">Dashboard</button>
-<button data-page="exp">EXP Tracker</button>
-<button data-page="compare">Porównanie</button>
-<button data-page="rankings">Rankingi</button>
-<button data-page="market">Market</button>
-<button data-page="coins">Tibia Coins</button>
-<button data-page="guilds">Gildie</button>
-<button data-page="bosses">Boss Tracker</button>
-<button data-page="deaths">Death Tracker</button>
+<button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+<button onclick="showPage('exp',this)">EXP Tracker</button>
+<button onclick="showPage('compare',this)">Porównanie</button>
+<button onclick="showPage('rank',this)">Rankingi</button>
+<button onclick="showPage('market',this)">Market</button>
+<button onclick="showPage('coins',this)">Tibia Coins</button>
+<button onclick="showPage('guilds',this)">Gildie</button>
+<button onclick="showPage('bosses',this)">Bossy</button>
+<button onclick="showPage('deaths',this)">Zgony</button>
 </nav>
 
 <main>
 
-<div id="notice" class="notice">
-Oczekiwanie na dane.
+<div id="dashboard" class="page active">
+
+<div class="panel">
+<h2>🟢 Live Server Status</h2>
+
+<div class="widget-wrap">
+<div data-ots-server="107"
+data-ots-theme="dark"></div>
 </div>
 
-<section id="dashboard" class="active">
+<p class="muted">
+Źródło: OpenTibiaServer.com
+</p>
+</div>
+
 <div class="panel">
 <h2>Season Dashboard</h2>
-<p>Centrum statystyk serwera IglaOTS.</p>
-<p id="status" class="muted">Pobieranie danych...</p>
-<button class="refresh" onclick="loadData()">Odśwież dane</button>
+<p>Centrum statystyk IglaOTS.</p>
+<p id="status" class="muted">Wczytywanie danych...</p>
+<button class="gold-button" onclick="location.reload()">Odśwież dane</button>
 </div>
 
-<div class="stats">
-<div class="stat">
-👥 Gracze online
-<strong id="online">—</strong>
-<small>Ostatni odczyt</small>
-</div>
-<div class="stat">
+<div class="grid">
+<div class="panel">
 📈 EXP lidera
-<strong id="totalExp">—</strong>
-<small>Power Gamers</small>
+<div class="stat" id="leader">—</div>
+<div class="muted">Power Gamers</div>
 </div>
-<div class="stat">
+
+<div class="panel">
 🪙 Tibia Coins
-<strong>—</strong>
-<small>Brak źródła danych</small>
+<div class="stat">—</div>
+<div class="muted">Brak źródła danych</div>
 </div>
-<div class="stat">
+
+<div class="panel">
 🛡️ Gildie
-<strong>—</strong>
-<small>Brak źródła danych</small>
+<div class="stat">—</div>
+<div class="muted">Brak źródła danych</div>
+</div>
+
+<div class="panel">
+⚔️ Rankingi
+<div class="stat" id="count">—</div>
+<div class="muted">Postacie w bazie</div>
 </div>
 </div>
 
 <div class="panel">
 <h2>🏆 TOP 10 Power Gamers</h2>
-<div id="topPlayers"></div>
+<table>
+<thead>
+<tr><th>#</th><th>Postać</th><th>EXP</th></tr>
+</thead>
+<tbody id="top"></tbody>
+</table>
 </div>
-</section>
+</div>
 
-<section id="exp">
+<div id="exp" class="page">
 <div class="panel">
 <h2>📈 EXP Tracker</h2>
-<input id="search" placeholder="Wpisz nazwę postaci...">
-<div id="expPlayers"></div>
-</div>
-
-<div class="panel">
-<h2>Historia doświadczenia</h2>
-<select id="character"></select>
-
-<div class="periods">
-<button class="active" data-days="7">7 dni</button>
-<button data-days="14">14 dni</button>
-<button data-days="30">30 dni</button>
-</div>
-
-<div class="stats">
-<div class="stat">
-Łączny EXP
-<strong id="historyTotal">—</strong>
-</div>
-<div class="stat">
-Średni dzienny EXP
-<strong id="average">—</strong>
-</div>
-</div>
-
+<input id="search" placeholder="Wpisz nazwę postaci" oninput="renderRanking()">
+<div id="results"></div>
+<select id="character" onchange="drawHistory()"></select>
+<canvas id="chart"></canvas>
 <p id="historyStatus" class="muted"></p>
-<canvas id="expChart"></canvas>
 </div>
-</section>
+</div>
 
-<section id="compare">
+<div id="compare" class="page">
 <div class="panel">
-<h2>⚔ Porównanie postaci</h2>
-<label>Pierwsza postać</label>
+<h2>⚔️ Porównanie postaci</h2>
 <select id="player1"></select>
-<label>Druga postać</label>
 <select id="player2"></select>
-<button class="refresh" onclick="comparePlayers()">Porównaj</button>
+<button class="gold-button" onclick="comparePlayers()">Porównaj</button>
 <div id="comparison"></div>
 </div>
-</section>
-
-<section id="rankings">
-<div class="panel">
-<h2>🏆 Rankingi EXP</h2>
-<div id="rankPlayers"></div>
-<p>
-<a href="https://season.iglaots.net/?view=highscores&skill=level&vocation=-1&page=0">
-Oficjalny ranking poziomów
-</a>
-</p>
 </div>
-</section>
 
-<section id="market">
+<div id="rank" class="page">
+<div class="panel">
+<h2>🏆 Rankingi</h2>
+<div id="ranking"></div>
+</div>
+</div>
+
+<div id="market" class="page">
 <div class="panel">
 <h2>🛒 Market Tracker</h2>
-<p>Oczekuje na źródło danych.</p>
+<p class="muted">Oczekiwanie na źródło danych.</p>
 </div>
-</section>
+</div>
 
-<section id="coins">
+<div id="coins" class="page">
 <div class="panel">
-<h2>🪙 Tibia Coins</h2>
-<p>Historia cen nie jest jeszcze dostępna.</p>
+<h2>🪙 Tibia Coins Tracker</h2>
+<p class="muted">Brak potwierdzonego źródła cen.</p>
 </div>
-</section>
+</div>
 
-<section id="guilds">
+<div id="guilds" class="page">
 <div class="panel">
 <h2>🛡️ Guild Tracker</h2>
-<p>Oczekuje na źródło danych.</p>
+<p class="muted">Oczekiwanie na źródło danych.</p>
 </div>
-</section>
+</div>
 
-<section id="bosses">
+<div id="bosses" class="page">
 <div class="panel">
-<h2>Boss Tracker</h2>
-<p>Oczekuje na źródło danych.</p>
+<h2>👹 Boss Tracker</h2>
+<p class="muted">Oczekiwanie na źródło danych.</p>
 </div>
-</section>
+</div>
 
-<section id="deaths">
+<div id="deaths" class="page">
 <div class="panel">
-<h2>Death Tracker</h2>
-<p>Oczekuje na źródło danych.</p>
+<h2>💀 Death Tracker</h2>
+<p class="muted">Oczekiwanie na źródło danych.</p>
 </div>
-</section>
+</div>
 
 </main>
 
 <footer>
 IGLAOTS STATS © 2026<br>
-Niezależny portal statystyczny
+Niezależny portal statystyczny<br>
+Monitoring: OpenTibiaServer.com
 </footer>
-
-<script>
-let players=[];
-let history={};
-let days=7;
-let demo=false;
-
-const el=id=>document.getElementById(id);
-
-function format(n){
- if(n==null || !Number.isFinite(Number(n)))return "—";
- n=Number(n);
- if(Math.abs(n)>=1e9)return (n/1e9).toFixed(2)+"B";
- if(Math.abs(n)>=1e6)return (n/1e6).toFixed(2)+"M";
- if(Math.abs(n)>=1e3)return (n/1e3).toFixed(2)+"K";
- return n.toLocaleString("pl-PL");
-}
-
-document.querySelectorAll("nav button").forEach(button=>{
- button.onclick=()=>{
-  document.querySelectorAll("section,nav button").forEach(s=>{
-   s.classList.remove("active");
-  });
-  el(button.dataset.page).classList.add("active");
-  button.classList.add("active");
-  if(button.dataset.page==="exp")drawHistory();
- };
-});
-
-function renderTable(id,list){
- const target=el(id);
- target.replaceChildren();
-
- if(!list.length){
-  target.textContent="Brak danych.";
-  return;
- }
-
- const wrap=document.createElement("div");
- wrap.className="table-wrap";
- const table=document.createElement("table");
- const head=table.insertRow();
-
- ["#","Postać","EXP"].forEach(label=>{
-  const th=document.createElement("th");
-  th.textContent=label;
-  head.appendChild(th);
- });
-
- list.forEach(p=>{
-  const row=table.insertRow();
-  [p.rank,p.name,format(p.exp)].forEach(value=>{
-   row.insertCell().textContent=value;
-  });
- });
-
- wrap.appendChild(table);
- target.appendChild(wrap);
-}
-
-function searchPlayers(){
- const query=el("search").value.toLowerCase();
- renderTable("expPlayers",players.filter(p=>
-  p.name.toLowerCase().includes(query)
- ));
-}
-
-function fillSelect(id){
- const select=el(id);
- const previous=select.value;
- select.replaceChildren();
-
- players.forEach(p=>{
-  const option=document.createElement("option");
-  option.value=p.name;
-  option.textContent=p.name;
-  select.appendChild(option);
- });
-
- if(players.some(p=>p.name===previous)){
-  select.value=previous;
- }else if(id==="player2" && players.length>1){
-  select.selectedIndex=1;
- }
-}
-
-function comparePlayers(){
- const a=players.find(p=>p.name===el("player1").value);
- const b=players.find(p=>p.name===el("player2").value);
- const target=el("comparison");
- target.replaceChildren();
-
- if(!a || !b){
-  target.textContent="Brak danych.";
-  return;
- }
-
- const title=document.createElement("h3");
- title.textContent=a.name+" vs "+b.name;
- target.appendChild(title);
-
- const max=Math.max(Math.abs(a.exp),Math.abs(b.exp),1);
-
- [a,b].forEach(p=>{
-  const label=document.createElement("p");
-  label.textContent=p.name+": "+format(p.exp);
-  target.appendChild(label);
-
-  const bar=document.createElement("div");
-  bar.style.background="#d4af37";
-  bar.style.height="18px";
-  bar.style.borderRadius="5px";
-  bar.style.width=(Math.abs(p.exp)/max*100)+"%";
-  target.appendChild(bar);
- });
-
- const result=document.createElement("p");
- result.textContent="Różnica EXP: "+format(Math.abs(a.exp-b.exp));
- target.appendChild(result);
-}
-
-function demoHistory(name){
- const p=players.find(x=>x.name===name);
- if(!p)return [];
- return Array.from({length:30},(_,i)=>{
-  const date=new Date();
-  date.setDate(date.getDate()-29+i);
-  return {
-   date:date.toISOString().slice(0,10),
-   exp:Math.round(p.exp/7*(0.7+(i%7)*0.1))
-  };
- });
-}
-
-function drawHistory(){
- const name=el("character").value;
- const canvas=el("expChart");
-
- if(!canvas.clientWidth)return;
-
- let records=Array.isArray(history[name])
-  ? history[name].slice() : [];
-
- if(demo && !records.length){
-  records=demoHistory(name);
- }
-
- const cutoff=new Date();
- cutoff.setHours(0,0,0,0);
- cutoff.setDate(cutoff.getDate()-days+1);
-
- records=records.filter(r=>
-  Number.isFinite(Number(r.exp)) &&
-  new Date(r.date+"T00:00:00")>=cutoff &&
-  new Date(r.date+"T00:00:00")<=new Date()
- ).sort((a,b)=>a.date.localeCompare(b.date));
-
- const ctx=canvas.getContext("2d");
- const ratio=window.devicePixelRatio||1;
- const w=canvas.clientWidth;
- const h=240;
- canvas.width=w*ratio;
- canvas.height=h*ratio;
- ctx.scale(ratio,ratio);
-
- if(!records.length){
-  el("historyTotal").textContent="—";
-  el("average").textContent="—";
-  el("historyStatus").textContent="Brak zapisanej historii EXP.";
-  return;
- }
-
- const values=records.map(r=>Number(r.exp));
- const total=values.reduce((a,b)=>a+b,0);
-
- el("historyTotal").textContent=format(total);
- el("average").textContent=format(total/records.length);
- el("historyStatus").textContent=
-  (demo?"Wykres demonstracyjny. ":"")+
-  "Liczba zapisanych dni: "+records.length;
-
- const left=45;
- const top=20;
- const bottom=205;
- const max=Math.max(...values,0,1);
- const min=Math.min(...values,0);
- const range=max-min;
- const y=v=>bottom-(v-min)/range*(bottom-top);
-
- ctx.font="11px Arial";
- ctx.fillStyle="#929bab";
- ctx.strokeStyle="#303642";
-
- for(let i=0;i<=4;i++){
-  const value=min+range*i/4;
-  const yy=y(value);
-  ctx.beginPath();
-  ctx.moveTo(left,yy);
-  ctx.lineTo(w-8,yy);
-  ctx.stroke();
-  ctx.fillText(format(value),0,yy-3);
- }
-
- const step=(w-left-8)/values.length;
-
- values.forEach((v,i)=>{
-  const x=left+i*step+2;
-  ctx.fillStyle=v>=0?"#d4af37":"#d16b6b";
-  ctx.fillRect(x,Math.min(y(v),y(0)),
-   Math.max(1,step-4),Math.abs(y(v)-y(0)));
-
-  if(i===0 || i===values.length-1 ||
-   i%Math.ceil(values.length/5)===0){
-   ctx.fillStyle="#929bab";
-   ctx.fillText(records[i].date.slice(5),x,225);
-  }
- });
-}
-
-document.querySelectorAll(".periods button").forEach(button=>{
- button.onclick=()=>{
-  days=Number(button.dataset.days);
-  document.querySelectorAll(".periods button").forEach(b=>{
-   b.classList.remove("active");
-  });
-  button.classList.add("active");
-  drawHistory();
- };
-});
-
-async function loadData(){
- try{
-  const response=await fetch("./data.json?t="+Date.now(),{
-   cache:"no-store"
-  });
-
-  if(!response.ok)throw new Error("HTTP "+response.status);
-
-  const data=await response.json();
-
-  players=(Array.isArray(data.powergamers)?data.powergamers:[])
-   .filter(p=>typeof p.name==="string" &&
-    p.exp!=null && Number.isFinite(Number(p.exp)))
-   .sort((a,b)=>b.exp-a.exp);
-
-  history=data.history||{};
-
-  demo=/test|demo/i.test(String(data.source)) ||
-   players.some(p=>/^TEST /i.test(p.name));
-
-  el("notice").textContent=demo
-   ?"TRYB DEMO — dane testowe, nie aktualne statystyki serwera."
-   :"Źródło: "+(data.source||"Nieokreślone");
-
-  el("online").textContent=data.online==null
-   ?"—":Number(data.online).toLocaleString("pl-PL");
-
-  el("totalExp").textContent=players.length
-   ?format(players[0].exp):"—";
-
-  renderTable("topPlayers",players.slice(0,10));
-  renderTable("rankPlayers",players);
-  searchPlayers();
-
-  ["character","player1","player2"].forEach(fillSelect);
-
-  comparePlayers();
-  drawHistory();
-
-  el("status").textContent=data.updated
-   ?"Ostatnia aktualizacja: "+new Date(data.updated).toLocaleString("pl-PL")
-   :"Dane wczytane. Brak daty aktualizacji.";
-
- }catch(error){
-  el("status").textContent="Błąd pobierania danych: "+error.message;
-  el("notice").textContent="Nie udało się odświeżyć danych. Wyświetlane dane mogą być nieaktualne.";
- }
-}
-
-el("search").addEventListener("input",searchPlayers);
-el("character").addEventListener("change",drawHistory);
-window.addEventListener("resize",drawHistory);
-
-loadData();
-setInterval(loadData,60000);
-</script>
-<div style="padding:20px;margin:20px;border:1px solid #d4af37;border-radius:12px;background:#151b25;">
-
-<h2 style="color:#d4af37;">
-    IglaOTS - Live Server Status
-</h2>
-
-<div data-ots-server="107"
-     data-ots-theme="dark"></div>
 
 <script src="https://opentibiaserver.com/embed" async></script>
 
-</div>
+<script>
+const el=id=>document.getElementById(id);
+let players=[];
+let history={};
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ el(id).classList.add('active');
+ btn.classList.add('active');
+ if(id==='exp')drawHistory();
+}
+
+function format(n){
+ n=Number(n)||0;
+ if(n>=1e9)return(n/1e9).toFixed(2)+'B';
+ if(n>=1e6)return(n/1e6).toFixed(2)+'M';
+ if(n>=1e3)return(n/1e3).toFixed(2)+'K';
+ return n.toLocaleString('pl-PL');
+}
+
+function tableRows(target,list){
+ target.replaceChildren();
+ if(!list.length){
+ const tr=target.insertRow();
+ const td=tr.insertCell();
+ td.colSpan=3;
+ td.textContent='Brak rzeczywistych danych EXP';
+ return;
+ }
+ list.forEach(p=>{
+ const tr=target.insertRow();
+ [p.rank,p.name,format(p.exp)].forEach(v=>{
+ tr.insertCell().textContent=v;
+ });
+ });
+}
+
+function renderRanking(){
+ const q=el('search').value.toLowerCase();
+ const found=players.filter(p=>p.name.toLowerCase().includes(q));
+ el('results').textContent=found.length
+ ?found.map(p=>p.name+' — '+format(p.exp)).join(' | ')
+ :'Brak danych postaci';
+ el('ranking').textContent=players.length
+ ?players.map(p=>p.rank+'. '+p.name+' — '+format(p.exp)).join(' | ')
+ :'Brak rzeczywistych rankingów';
+}
+
+function fillSelect(id){
+ const s=el(id);
+ const previous=s.value;
+ s.replaceChildren();
+ s.add(new Option('Wybierz postać',''));
+ players.forEach(p=>s.add(new Option(p.name,p.name)));
+ if(players.some(p=>p.name===previous))s.value=previous;
+}
+
+function comparePlayers(){
+ const a=players.find(p=>p.name===el('player1').value);
+ const b=players.find(p=>p.name===el('player2').value);
+ el('comparison').textContent=a&&b
+ ?a.name+': '+format(a.exp)+' | '+b.name+': '+format(b.exp)+' | Różnica: '+format(Math.abs(a.exp-b.exp))
+ :'Wybierz dwie dostępne postacie.';
+}
+
+function drawHistory(){
+ const c=el('chart');
+ const ctx=c.getContext('2d');
+ c.width=c.clientWidth||300;
+ c.height=230;
+ ctx.clearRect(0,0,c.width,c.height);
+
+ const values=(history[el('character').value]||[]).filter(v=>Number.isFinite(Number(v.exp)));
+
+ if(!values.length){
+ el('historyStatus').textContent='Brak rzeczywistej historii EXP.';
+ return;
+ }
+
+ el('historyStatus').textContent='Liczba pomiarów: '+values.length;
+
+ const max=Math.max(1,...values.map(v=>Number(v.exp)));
+ const step=(c.width-30)/values.length;
+
+ values.forEach((v,i)=>{
+ const h=Number(v.exp)/max*180;
+ ctx.fillStyle='#d4af37';
+ ctx.fillRect(15+i*step,210-h,Math.max(1,step-5),h);
+ });
+}
+
+async function loadData(){
+ try{
+ const response=await fetch('./data.json?t='+Date.now());
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ const data=await response.json();
+
+ const demo=/test|demo/i.test(data.source||'');
+
+ players=demo?[]:(data.powergamers||[]).filter(
+ p=>typeof p.name==='string'&&!/^TEST/i.test(p.name)
+ );
+
+ history=demo?{}:(data.history||{});
+
+ el('leader').textContent=players.length?format(players[0].exp):'—';
+ el('count').textContent=players.length||'—';
+
+ tableRows(el('top'),players.slice(0,10));
+ ['character','player1','player2'].forEach(fillSelect);
+
+ renderRanking();
+ drawHistory();
+
+ el('status').textContent=players.length
+ ?'Dane EXP wczytane. '+(data.updated||'Brak daty aktualizacji.')
+ :'Monitoring serwera dostępny. Brak rzeczywistych danych EXP.';
+
+ }catch(e){
+ el('status').textContent='Nie udało się wczytać danych EXP.';
+ }
+}
+
+loadData();
+setInterval(loadData,60000);
+setInterval(()=>location.reload(),300000);
+window.addEventListener('resize',drawHistory);
+</script>
+
 </body>
 </html>
